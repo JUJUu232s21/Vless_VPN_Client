@@ -20,12 +20,12 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             android:orientation="vertical"
-            android:layout_marginTop="20dp"
             android:gravity="center|top"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
             <LinearLayout
+                android:id="@+id/topcont"
                 android:layout_width="match_parent"
                 android:gravity="center|top"
                 android:layout_marginLeft="10dp"
@@ -35,9 +35,39 @@
 
                 <ImageView
                     android:id="@+id/left_Menu_Open"
-                    android:layout_width="50dp"
+                    android:layout_width="40dp"
                     android:src="@drawable/baseline_menu_24"
-                    android:layout_height="50dp"/>
+                    android:layout_height="40dp"/>
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="0dp"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:text="@string/app_name"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:textSize="15sp"
+                        android:layout_height="wrap_content"/>
+
+                    <ImageView
+                        android:id="@+id/btnStartVpn"
+                        android:background="@drawable/start_btn"
+                        android:layout_width="120dp"
+                        android:src="@drawable/baseline_power_settings_new_24"
+                        android:layout_height="120dp"/>
+
+                </LinearLayout>
 
                 <View
                     android:layout_width="0dp"
@@ -45,35 +75,12 @@
                     android:layout_height="0dp"/>
 
                 <ImageView
-                    android:id="@+id/btnStartVpn"
-                    android:background="@drawable/start_btn"
-                    android:layout_width="150dp"
-                    android:src="@drawable/baseline_power_settings_new_24"
-                    android:layout_height="150dp"/>
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="0dp"/>
-
-                <ImageView
-                    android:id="@+id/addconfigs"
-                    android:layout_width="50dp"
-                    android:src="@drawable/outline_add_24"
-                    android:layout_height="50dp"/>
+                    android:id="@+id/OpenMoreVPN"
+                    android:layout_width="40dp"
+                    android:src="@drawable/menu_open_24px"
+                    android:layout_height="40dp"/>
 
             </LinearLayout>
-
-            <TextView
-                android:textStyle="bold"
-                android:gravity="center"
-                android:layout_marginBottom="10dp"
-                android:layout_marginTop="10dp"
-                android:textSize="20sp"
-                android:textColor="@color/white"
-                android:text="Используйте ссылку типа vless://"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
 
             <EditText
                 android:focusable="false"
@@ -83,8 +90,10 @@
                 android:layout_width="match_parent"
                 android:minHeight="48dp"
                 android:layout_marginLeft="15dp"
-                android:textSize="20sp"
+                android:visibility="gone"
+                android:textSize="15sp"
                 android:textStyle="bold"
+                android:layout_marginTop="10dp"
                 android:inputType="text"
                 android:maxLines="1"
                 android:paddingLeft="10dp"
@@ -95,6 +104,108 @@
                 android:layout_marginRight="15dp"
                 android:background="@drawable/round_edit"
                 android:layout_height="wrap_content"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_marginTop="10dp"
+                android:background="@color/white"
+                android:layout_height="2dp"/>
+
+            <ListView
+                android:id="@+id/LikConfigsSelect"
+                android:clipToPadding="false"
+                android:divider="@color/white"
+                android:scrollbars="vertical"
+                android:scrollbarThumbVertical="@drawable/customscrollbars"
+                android:listSelector="@android:color/transparent"
+                android:dividerHeight="2dp"
+                android:paddingBottom="50dp"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/manyvless"
+            android:layout_width="match_parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:orientation="vertical"
+            android:gravity="center|top"
+            android:visibility="gone"
+            android:background="@color/gray"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_height="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginRight="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/nazads"
+                    android:layout_width="40dp"
+                    android:src="@drawable/arrow_back_24px"
+                    android:layout_height="40dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_marginLeft="10dp"
+                    android:textSize="15sp"
+                    android:text="Все ключи"
+                    android:layout_height="wrap_content"/>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center"
+                    android:layout_weight="1"
+                    android:background="@drawable/scale2_black"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:src="@drawable/baseline_search_24"
+                        android:layout_width="30dp"
+                        android:layout_marginLeft="5dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_height="30dp"/>
+
+                    <EditText
+                        android:id="@+id/serchText"
+                        android:paddingTop="5dp"
+                        android:inputType="text"
+                        android:textColorHint="@color/blue"
+                        android:hint="Фильтр..."
+                        android:paddingLeft="5dp"
+                        android:textSize="15sp"
+                        android:background="@drawable/scale2_black"
+                        android:paddingRight="5dp"
+                        android:layout_marginRight="10dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:paddingBottom="5dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <ImageView
+                        android:id="@+id/closeedittext"
+                        android:src="@drawable/baseline_close_24"
+                        android:layout_width="30dp"
+                        android:layout_marginRight="5dp"
+                        android:layout_height="30dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
@@ -129,53 +240,15 @@
         android:focusable="true">
 
         <TextView
+            android:id="@+id/settingtxt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Настройки"
             android:textColor="@color/blue"
             android:layout_marginLeft="10dp"
             android:layout_marginBottom="5dp"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:background="@color/white"
-            android:layout_marginBottom="5dp"
-            android:layout_height="2dp"/>
-
-        <CheckBox
-            android:id="@+id/Foreground_services_check"
-            android:layout_width="match_parent"
-            android:layout_marginLeft="10dp"
-            android:buttonTint="@null"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginBottom="5dp"
-            android:paddingLeft="10dp"
             android:textSize="15sp"
-            android:text="Уведомление постоянно"
-            app:buttonTint="@null"
-            android:button="@drawable/custom_checkbox_selector"
-            android:layout_marginRight="10dp"
-            android:layout_height="wrap_content"/>
-
-        <CheckBox
-            android:id="@+id/ignore_battery_optimizate"
-            android:layout_width="match_parent"
-            android:layout_marginLeft="10dp"
-            android:buttonTint="@null"
-            android:textColor="@color/white"
-            android:textStyle="bold"
-            android:layout_marginBottom="5dp"
-            android:paddingLeft="10dp"
-            android:textSize="15sp"
-            android:text="Игнорировать оптимизацию"
-            app:buttonTint="@null"
-            android:button="@drawable/custom_checkbox_selector"
-            android:layout_marginRight="10dp"
-            android:layout_height="wrap_content"/>
+            android:textStyle="bold" />
 
         <View
             android:layout_width="match_parent"
@@ -183,23 +256,289 @@
             android:layout_marginBottom="5dp"
             android:layout_height="2dp"/>
 
-        <TextView
-            android:id="@+id/server_ping"
+        <ScrollView
             android:layout_width="match_parent"
-            android:layout_marginLeft="10dp"
-            android:text="Проверить пинг до сервера"
-            android:textColor="@color/blue"
-            android:textStyle="bold"
-            android:layout_marginBottom="5dp"
-            android:textSize="20sp"
-            android:layout_marginRight="10dp"
-            android:layout_height="wrap_content"/>
+            android:scrollbars="none"
+            android:layout_height="wrap_content">
 
-        <View
-            android:layout_width="match_parent"
-            android:background="@color/white"
-            android:layout_marginBottom="5dp"
-            android:layout_height="2dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:gravity="center|left"
+                android:orientation="vertical"
+                android:layout_height="wrap_content">
+
+                <CheckBox
+                    android:id="@+id/Foreground_services_check"
+                    android:layout_width="match_parent"
+                    android:layout_marginLeft="10dp"
+                    android:buttonTint="@null"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:textSize="15sp"
+                    android:text="Уведомление постоянно"
+                    app:buttonTint="@null"
+                    android:button="@drawable/custom_checkbox_selector"
+                    android:layout_marginRight="10dp"
+                    android:layout_height="wrap_content"/>
+
+                <CheckBox
+                    android:id="@+id/ignore_battery_optimizate"
+                    android:layout_width="match_parent"
+                    android:layout_marginLeft="10dp"
+                    android:buttonTint="@null"
+                    android:textColor="@color/white"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:textSize="15sp"
+                    android:text="Игнорировать оптимизацию"
+                    app:buttonTint="@null"
+                    android:button="@drawable/custom_checkbox_selector"
+                    android:layout_marginRight="10dp"
+                    android:layout_height="wrap_content"/>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:background="@color/white"
+                    android:layout_marginBottom="10dp"
+                    android:layout_height="2dp"/>
+
+                <LinearLayout
+                    android:id="@+id/server_ping"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/scale2"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:paddingLeft="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingRight="10dp"
+                    android:paddingBottom="5dp">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/network_check_24px" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="5dp"
+                        android:layout_weight="1"
+                        android:text="Проверить доступность"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+
+                <View
+                    android:layout_width="match_parent"
+                    android:background="@color/white"
+                    android:layout_marginBottom="10dp"
+                    android:layout_height="2dp"/>
+
+                <LinearLayout
+                    android:id="@+id/addconfigs"
+                    android:gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/scale2"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:src="@drawable/outline_add_24"
+                        android:layout_height="30dp"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_weight="1"
+                        android:text="Добавить ключ"
+                        android:layout_marginLeft="5dp"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="@color/white"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/addVlessTxt"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/scale2"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:src="@drawable/baseline_description_24"
+                        android:layout_height="30dp"/>
+
+                    <TextView
+                        android:text="@string/podpiska"
+                        android:textColor="@color/white"
+                        android:layout_marginLeft="5dp"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/exportVlessTxt"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/scale2"
+                    android:paddingTop="5dp"
+                    android:paddingBottom="5dp"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="10dp"
+                    android:layout_marginRight="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:src="@drawable/baseline_description_24"
+                        android:layout_height="30dp"/>
+
+                    <TextView
+                        android:text="Экспортировать ключи .txt"
+                        android:textColor="@color/white"
+                        android:layout_marginLeft="5dp"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:background="@color/white"
+                    android:layout_marginBottom="10dp"
+                    android:layout_height="2dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:gravity="center|left"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:paddingTop="5dp"
+                    android:paddingRight="10dp"
+                    android:paddingLeft="10dp"
+                    android:paddingBottom="5dp"
+                    android:background="@drawable/scale2"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="vertical"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/startVPN_text"
+                        android:layout_width="wrap_content"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:text="Запуск: 15:57 | 10.11.2026"
+                        android:layout_height="wrap_content"/>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="15dp"/>
+
+                    <TextView
+                        android:id="@+id/stopVPN_text"
+                        android:layout_width="wrap_content"
+                        android:textColor="@color/white"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:text="Остановлен: 16:00 | 10.11.2026"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:background="@color/white"
+                    android:layout_marginBottom="10dp"
+                    android:layout_height="2dp"/>
+
+                <LinearLayout
+                    android:id="@+id/DeleteConfig"
+                    android:layout_width="match_parent"
+                    android:gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginRight="10dp"
+                    android:padding="5dp"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/scale2"
+                    android:orientation="horizontal"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:src="@drawable/delete_24px"/>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:text="Удалить все ключи"
+                        android:textColor="@color/red"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="left"
+                        android:layout_marginLeft="5dp"
+                        android:layout_height="wrap_content"/>
+
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:background="@color/white"
+                    android:layout_marginBottom="10dp"
+                    android:layout_height="2dp"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:background="@drawable/scale2"
+                    android:layout_marginLeft="10dp"
+                    android:padding="5dp"
+                    android:textColor="@color/blue"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Версия: 5.0"
+                    android:layout_marginRight="10dp"
+                    android:layout_height="wrap_content"/>
+
+            </LinearLayout>
+
+        </ScrollView>
 
     </LinearLayout>
     
@@ -214,15 +553,15 @@
         android:focusable="true">
 
         <TextView
+            android:id="@+id/configtxt"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Конфигурация"
+            android:text="Конфигурация ключа"
             android:textColor="@color/blue"
             android:layout_marginLeft="10dp"
             android:layout_marginBottom="5dp"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:layout_marginTop="25dp" />
+            android:textSize="15sp"
+            android:textStyle="bold" />
 
         <View
             android:layout_width="match_parent"
@@ -232,11 +571,11 @@
 
         <ListView
             android:clipToPadding="false"
-            android:divider="@null"
+            android:divider="@color/white"
             android:scrollbars="vertical"
             android:scrollbarThumbVertical="@drawable/customscrollbars"
             android:listSelector="@android:color/transparent"
-            android:dividerHeight="0dp"
+            android:dividerHeight="2dp"
             android:paddingBottom="50dp"
             android:id="@+id/listSettings"
             android:layout_width="match_parent"
